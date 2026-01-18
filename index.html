@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khinvasara Trust | Transforming Lives Since 2007</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --emerald: #047857;
+            --emerald-dark: #065f46;
+            --emerald-light: #10b981;
+            --rose: #e11d48;
+            --amber: #d97706;
+            --sky: #0284c7;
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-50: #fafafa;
+            --gray-100: #f4f4f5;
+            --gray-200: #e4e4e7;
+            --gray-300: #d4d4d8;
+            --gray-400: #a1a1aa;
+            --gray-500: #71717a;
+            --gray-600: #52525b;
+            --gray-700: #3f3f46;
+            --gray-800: #27272a;
+            --gray-900: #18181b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--gray-900);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Animated Loader */
+        .loader-wrap {
+            position: fixed;
+            inset: 0;
+            background: var(--emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .loader-wrap.loaded {
+            transform: translateY(-100%);
+        }
+
+        .loader-logo {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 4rem;
+            color: white;
+            font-weight: 700;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        /* Side Navigation */
+        .side-nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100px;
+            height: 100vh;
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            width: 60px;
+            height: 60px;
+            background: var(--emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.8rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            cursor: pointer;
+        }
+
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-items a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-400);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-items a:hover,
+        .nav-items a.active {
+            color: var(--emerald);
+        }
+
+        .nav-items a::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 70px;
+            background: var(--emerald);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-items a:hover::before {
+            opacity: 1;
+        }
+
+        .nav-donate {
+            margin-top: auto;
+            width: 60px;
+            height: 60px;
+            background: var(--rose);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-donate:hover {
+            background: #be123c;
+            transform: scale(1.1);
+        }
+
+        /* Mobile Header */
+        .mobile-header {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 999;
+        }
+
+        .mobile-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-logo {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--emerald);
+        }
+
+        .mobile-toggle {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--black);
+            cursor: pointer;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 100px;
+        }
+
+        /* Hero - Full Screen Split */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 55% 45%;
+            background: var(--black);
+        }
+
+        .hero-left {
+            background: var(--emerald);
+            padding: 8rem 6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-left::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .hero-tag {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .hero-main-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 5.5rem;
+            line-height: 1;
+            margin-bottom: 2.5rem;
+            font-weight: 700;
+        }
+
+        .hero-quote-section {
+            background: rgba(0,0,0,0.15);
+            padding: 2rem;
+            border-left: 5px solid white;
+            margin: 2rem 0;
+        }
+
+        .hero-quote-section p {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .hero-quote-section span {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .button {
+            padding: 1.3rem 3rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button-white {
+            background: white;
+            color: var(--emerald);
+        }
+
+        .button-white:hover {
+            background: var(--gray-100);
+            transform: translateX(5px);
+        }
+
+        .button-outline {
+            background: transparent;
+            border: 3px solid white;
+            color: white;
+        }
+
+        .button-outline:hover {
+            background: white;
+            color: var(--emerald);
+        }
+
+        /* Hero Right - Stats Cards */
+        .hero-right {
+            background: var(--black);
+            padding: 8rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-content: center;
+        }
+
+        .mini-stat {
+            background: var(--gray-900);
+            padding: 2.5rem;
+            border-left: 5px solid var(--emerald);
+            transition: all 0.3s;
+        }
+
+        .mini-stat:hover {
+            background: var(--gray-800);
+            transform: translateX(10px);
+        }
+
+        .mini-stat-icon {
+            font-size: 2.5rem;
+            color: var(--emerald);
+            margin-bottom: 1.5rem;
+        }
+
+        .mini-stat-value {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .mini-stat-text {
+            color: var(--gray-400);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 6rem;
+        }
+
+        .section-intro {
+            max-width: 800px;
+            margin-bottom: 5rem;
+        }
+
+        .section-mini-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--emerald);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-big-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            line-height: 1.8;
+        }
+
+        /* About - Diagonal Split */
+        .about {
+            background: var(--gray-50);
+            position: relative;
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .about-img-container {
+            position: sticky;
+            top: 100px;
+        }
+
+        .about-main-img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border: 10px solid var(--black);
+        }
+
+        .about-year-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: var(--amber);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+        }
+
+        .about-year-badge .year {
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        .about-year-badge .text {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-text h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+        }
+
+        .detail-panel {
+            background: white;
+            border-left: 5px solid var(--emerald);
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .detail-panel h4 {
+            color: var(--emerald);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .detail-panel p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tax-panel {
+            border-left-color: var(--amber);
+        }
+
+        .tax-panel h4 {
+            color: var(--amber);
+        }
+
+        /* Purpose - Masonry Style */
+        .purpose {
+            background: white;
+        }
+
+        .purpose-masonry {
+            columns: 3;
+            column-gap: 2rem;
+        }
+
+        .purpose-block {
+            break-inside: avoid;
+            background: var(--gray-50);
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border-top: 5px solid var(--emerald);
+            transition: all 0.3s;
+        }
+
+        .purpose-block:hover {
+            background: var(--emerald);
+            color: white;
+        }
+
+        .purpose-block-icon {
+            font-size: 3rem;
+            color: var(--emerald);
+            margin-bottom: 1.5rem;
+        }
+
+        .purpose-block:hover .purpose-block-icon {
+            color: white;
+        }
+
+        .purpose-block h4 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .purpose-block p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--gray-600);
+        }
+
+        .purpose-block:hover p {
+            color: white;
+        }
+
+        /* Membership - Full Width Dark */
+        .membership {
+            background: var(--black);
+            color: white;
+        }
+
+        .membership .section-mini-title {
+            color: var(--emerald-light);
+        }
+
+        .membership .section-big-title {
+            color: white;
+        }
+
+        .membership .section-description {
+            color: var(--gray-400);
+        }
+
+        .member-blocks {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+
+        .member-block {
+            background: var(--gray-900);
+            padding: 4rem 3rem;
+            text-align: center;
+            border-right: 1px solid var(--gray-800);
+            transition: all 0.3s;
+        }
+
+        .member-block:last-child {
+            border-right: none;
+        }
+
+        .member-block:hover {
+            background: var(--emerald);
+        }
+
+        .member-block-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--emerald);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .member-block:hover .member-block-icon {
+            background: white;
+            color: var(--emerald);
+        }
+
+        .member-block h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .member-block .subtitle {
+            font-style: italic;
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        /* Events - Timeline Style */
+        .events {
+            background: var(--gray-50);
+        }
+
+        .formation-banner {
+            background: var(--emerald);
+            color: white;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            border-left: 10px solid var(--black);
+        }
+
+        .formation-banner h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .year-timeline {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 5rem;
+        }
+
+        .year-item {
+            padding: 1rem 2rem;
+            background: white;
+            border: 3px solid var(--gray-300);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .year-item:hover,
+        .year-item.active {
+            background: var(--black);
+            color: white;
+            border-color: var(--black);
+        }
+
+        .event-feature {
+            background: white;
+            border-left: 10px solid var(--emerald);
+        }
+
+        .event-header {
+            background: var(--emerald);
+            color: white;
+            padding: 3rem;
+        }
+
+        .event-year-small {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .event-header h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .event-cat-badge {
+            display: inline-block;
+            background: var(--amber);
+            padding: 0.7rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .event-text {
+            padding: 4rem;
+        }
+
+        .event-text p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+        }
+
+        .event-numbers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+            padding-top: 4rem;
+            border-top: 3px solid var(--gray-200);
+        }
+
+        .event-number {
+            text-align: center;
+        }
+
+        .event-number i {
+            font-size: 3.5rem;
+            color: var(--emerald);
+            margin-bottom: 1.5rem;
+        }
+
+        .event-number h4 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-number p {
+            color: var(--gray-600);
+            margin: 0;
+        }
+
+        /* Media - Grid with Overlay */
+        .media {
+            background: white;
+        }
+
+        .media-filters {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .media-filter {
+            padding: 1rem 2.5rem;
+            background: var(--gray-100);
+            border: 3px solid transparent;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .media-filter:hover,
+        .media-filter.active {
+            background: var(--black);
+            color: white;
+        }
+
+        .media-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .media-piece {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-piece:hover .media-img {
+            transform: scale(1.1);
+        }
+
+        .media-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .media-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--black), transparent);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: white;
+        }
+
+        .media-date-tag {
+            color: var(--emerald-light);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .media-overlay h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .media-overlay p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--emerald);
+        }
+
+        /* Gallery - Minimal Grid */
+        .gallery {
+            background: var(--gray-50);
+        }
+
+        .gallery-filters {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-layout {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-piece {
+            aspect-ratio: 1;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-piece.span-2 {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-piece img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-piece:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-info {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-piece:hover .gallery-info {
+            opacity: 1;
+        }
+
+        .gallery-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-info p {
+            opacity: 0.9;
+        }
+
+        /* Board */
+        .board {
+            background: white;
+        }
+
+        .board-wrap {
+            background: var(--gray-50);
+            padding: 4rem;
+            border-left: 10px solid var(--emerald);
+        }
+
+        .board-wrap p {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: var(--gray-600);
+            margin-bottom: 3rem;
+        }
+
+        .board-list {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .board-item {
+            background: white;
+            padding: 1.5rem 2.5rem;
+            border-left: 5px solid var(--emerald);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .board-item i {
+            font-size: 1.8rem;
+            color: var(--emerald);
+        }
+
+        /* Leaders */
+        .leaders {
+            background: var(--gray-50);
+        }
+
+        .leaders-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+        }
+
+        .leader-box {
+            background: white;
+            padding: 4rem;
+            border-top: 10px solid var(--emerald);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .leader-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .leader-circle {
+            width: 150px;
+            height: 150px;
+            background: var(--emerald);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .leader-box h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .leader-box .title {
+            color: var(--emerald);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* CTA - Bold Full Width */
+        .cta {
+            background: var(--rose);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .cta p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .button-outline {
+            border-color: white;
+        }
+
+        .tax-info {
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem 3rem;
+            display: inline-block;
+            margin-top: 3rem;
+        }
+
+        /* Contact - Split Layout */
+        .contact {
+            background: white;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 35% 65%;
+            gap: 0;
+        }
+
+        .contact-sidebar {
+            background: var(--black);
+            color: white;
+            padding: 5rem 4rem;
+        }
+
+        .contact-sidebar h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-detail-item {
+            margin-bottom: 3rem;
+        }
+
+        .contact-detail-item h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--emerald-light);
+            margin-bottom: 1rem;
+        }
+
+        .contact-detail-item p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--gray-400);
+        }
+
+        .contact-socials {
+            display: flex;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .contact-socials a {
+            width: 50px;
+            height: 50px;
+            background: var(--gray-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .contact-socials a:hover {
+            background: var(--emerald);
+        }
+
+        .contact-form-area {
+            background: var(--gray-50);
+            padding: 5rem 4rem;
+        }
+
+        .contact-form-area h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-field {
+            margin-bottom: 2rem;
+        }
+
+        .form-field.full {
+            grid-column: span 2;
+        }
+
+        .form-field label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 3px solid var(--gray-300);
+            background: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--emerald);
+        }
+
+        textarea.form-input {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .button-black {
+            background: var(--black);
+            color: white;
+        }
+
+        .button-black:hover {
+            background: var(--emerald);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: white;
+            padding: 6rem 6rem 3rem;
+        }
+
+        .footer-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: var(--gray-400);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-list {
+            list-style: none;
+        }
+
+        .footer-list li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-list a {
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-list a:hover {
+            color: var(--emerald-light);
+        }
+
+        .footer-contact p {
+            color: var(--gray-400);
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            padding-top: 3rem;
+            border-top: 1px solid var(--gray-800);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray-500);
+        }
+
+        .footer-cert {
+            background: var(--gray-900);
+            padding: 1rem 2rem;
+            color: var(--emerald-light);
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--emerald);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 998;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--emerald-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .side-nav {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-header {
+                display: block;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                margin-top: 70px;
+            }
+
+            .hero-left,
+            .hero-right {
+                padding: 4rem;
+            }
+
+            section {
+                padding: 5rem 4rem;
+            }
+
+            .about-layout,
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .purpose-masonry {
+                columns: 2;
+            }
+
+            .member-blocks {
+                grid-template-columns: 1fr;
+            }
+
+            .member-block {
+                border-right: none;
+                border-bottom: 1px solid var(--gray-800);
+            }
+
+            .media-layout {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-layout {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-layout {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-main-title {
+                font-size: 3.5rem;
+            }
+
+            .section-big-title {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .hero-left,
+            .hero-right,
+            .contact-sidebar,
+            .contact-form-area,
+            footer {
+                padding: 3rem 2rem;
+            }
+
+            .hero-right {
+                grid-template-columns: 1fr;
+            }
+
+            .purpose-masonry {
+                columns: 1;
+            }
+
+            .event-numbers,
+            .media-layout,
+            .leaders-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-layout {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-piece.span-2 {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .form-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .form-field.full {
+                grid-column: span 1;
+            }
+
+            .footer-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .cta h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-wrap">
+        <div class="loader-logo">KT</div>
+    </div>
+
+    <!-- Side Navigation -->
+    <div class="side-nav">
+        <div class="nav-logo">KT</div>
+        <ul class="nav-items">
+            <li><a href="#home" class="active" data-label="Home"><i class="fas fa-home"></i></a></li>
+            <li><a href="#about" data-label="About"><i class="fas fa-info-circle"></i></a></li>
+            <li><a href="#events" data-label="Events"><i class="fas fa-calendar"></i></a></li>
+            <li><a href="#media" data-label="Media"><i class="fas fa-photo-video"></i></a></li>
+            <li><a href="#gallery" data-label="Gallery"><i class="fas fa-images"></i></a></li>
+            <li><a href="#contact" data-label="Contact"><i class="fas fa-envelope"></i></a></li>
+        </ul>
+        <div class="nav-donate">
+            <i class="fas fa-heart"></i>
+        </div>
+    </div>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="mobile-header-content">
+            <div class="mobile-logo">Khinvasara Trust</div>
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-left">
+                <div class="hero-tag">Registered Since 2007</div>
+                <h1 class="hero-main-title">Khinvasara Family Welfare Nidhi</h1>
+                <div class="hero-quote-section">
+                    <p>"I know of no great men except those who have rendered great service to the human race."</p>
+                    <span>— Voltaire</span>
+                </div>
+                <div class="hero-actions">
+                    <a href="#donate" class="button button-white">
+                        Support Our Cause
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#about" class="button button-outline">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="mini-stat">
+                    <div class="mini-stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="mini-stat-value">2007</div>
+                    <div class="mini-stat-text">Established</div>
+                </div>
+                <div class="mini-stat">
+                    <div class="mini-stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="mini-stat-value">34+</div>
+                    <div class="mini-stat-text">Recent Beneficiaries</div>
+                </div>
+                <div class="mini-stat">
+                    <div class="mini-stat-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="mini-stat-value">80G</div>
+                    <div class="mini-stat-text">Tax Exemption</div>
+                </div>
+                <div class="mini-stat">
+                    <div class="mini-stat-icon"><i class="fas fa-heart"></i></div>
+                    <div class="mini-stat-value">7</div>
+                    <div class="mini-stat-text">Board Members</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about" id="about">
+            <div class="section-intro">
+                <div class="section-mini-title">About Us</div>
+                <h2 class="section-big-title">Background of the Trust</h2>
+                <p class="section-description">Committed to serving humanity since 2007</p>
+            </div>
+
+            <div class="about-layout">
+                <div class="about-img-container">
+                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Trust" class="about-main-img">
+                    <div class="about-year-badge">
+                        <div class="year">2007</div>
+                        <div class="text">Established</div>
+                    </div>
+                </div>
+
+                <div class="about-text">
+                    <h3>Khinvasara Family (Ghodegaonkar) Welfare Nidhi</h3>
+                    <p>Khinvasara Family (Ghodegaonkar) Welfare Nidhi (hereinafter called "Khinvasara Trust") is located at "Aastha", Plot no 8, Madhukunj Hsg Society, Panchawati, Pashan Road, Pune -08.</p>
+                    
+                    <div class="detail-panel">
+                        <h4>Registration Details</h4>
+                        <p><strong>Public Charitable Trust:</strong> Registration No. F-21722/Pune</p>
+                        <p><strong>Societies Registration Act, 1860:</strong> Registration No. 241/2007/Pune dated 12.02.07</p>
+                    </div>
+
+                    <p>The board of the Khinvasara Trust constitutes seven members which include one chairman, secretary, treasurers, and three other members.</p>
+
+                    <div class="detail-panel tax-panel">
+                        <h4>Income Tax Exemption</h4>
+                        <p>The Trust has obtained an 80G certificate from the Income Tax department. This gives donors the opportunity to claim tax exemption as per rules of section 80G.</p>
+                        <p><strong>Order No:</strong> Pn/CIT-I/80G/255/2011-12/3542 dated 20.12.2011</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Purpose -->
+        <section class="purpose">
+            <div class="section-intro">
+                <div class="section-mini-title">Our Mission</div>
+                <h2 class="section-big-title">Purpose of the Trust</h2>
+                <p class="section-description">Dedicated to comprehensive social welfare initiatives</p>
+            </div>
+
+            <div class="purpose-masonry">
+                <div class="purpose-block">
+                    <div class="purpose-block-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h4>Student Scholarships</h4>
+                    <p>Helping students by way of donations or scholarships in cash or kind after a thorough evaluation process</p>
+                </div>
+
+                <div class="purpose-block">
+                    <div class="purpose-block-icon"><i class="fas fa-hands-helping"></i></div>
+                    <h4>Disaster Relief</h4>
+                    <p>Making help and assistance available to victims of natural calamities</p>
+                </div>
+
+                <div class="purpose-block">
+                    <div class="purpose-block-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h4>Medical Treatment</h4>
+                    <p>Striving to make quality medical treatment available to the rural and urban poor</p>
+                </div>
+
+                <div class="purpose-block">
+                    <div class="purpose-block-icon"><i class="fas fa-users"></i></div>
+                    <h4>Community Support</h4>
+                    <p>Reaching out to the weaker section of the community, like widows and the aged</p>
+                </div>
+
+                <div class="purpose-block">
+                    <div class="purpose-block-icon"><i class="fas fa-school"></i></div>
+                    <h4>Education Infrastructure</h4>
+                    <p>Helping schools and educational institutions create adequate infrastructure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership -->
+        <section class="membership">
+            <div class="section-intro">
+                <div class="section-mini-title">Join Us</div>
+                <h2 class="section-big-title">Membership Categories</h2>
+                <p class="section-description">Become part of our mission to serve humanity</p>
+            </div>
+
+            <div class="member-blocks">
+                <div class="member-block">
+                    <div class="member-block-icon"><i class="fas fa-infinity"></i></div>
+                    <h3>Life Member</h3>
+                    <p class="subtitle">Ajeevan Sabhasad</p>
+                </div>
+                <div class="member-block">
+                    <div class="member-block-icon"><i class="fas fa-star"></i></div>
+                    <h3>Founder Member</h3>
+                    <p class="subtitle">Sansthapak Sabhasad</p>
+                </div>
+                <div class="member-block">
+                    <div class="member-block-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Associate Member</h3>
+                    <p class="subtitle">Sahayogi Sabhasad</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events -->
+        <section class="events" id="events">
+            <div class="section-intro">
+                <div class="section-mini-title">Our Journey</div>
+                <h2 class="section-big-title">Events & Milestones</h2>
+                <p class="section-description">Our commitment through the years</p>
+            </div>
+
+            <div class="formation-banner">
+                <h3>Trust Formation</h3>
+                <p>The Trust was conceptualised and constituted in the year 2007 and was registered under the Societies Registration Act, 1860 on <strong>12th February, 2007</strong></p>
+            </div>
+
+            <div class="year-timeline">
+                <div class="year-item">2008</div>
+                <div class="year-item">2009</div>
+                <div class="year-item">2010</div>
+                <div class="year-item">2011</div>
+                <div class="year-item">2012</div>
+                <div class="year-item">2013</div>
+                <div class="year-item">2014</div>
+                <div class="year-item">2015</div>
+                <div class="year-item">2016</div>
+                <div class="year-item">2018</div>
+                <div class="year-item">2020</div>
+                <div class="year-item active">2021</div>
+            </div>
+
+            <div class="event-feature">
+                <div class="event-header">
+                    <div class="event-year-small">Year 2021</div>
+                    <h3>Umed Pariwar - COVID Vaccination Drives</h3>
+                    <div class="event-cat-badge">HEALTH</div>
+                </div>
+                <div class="event-text">
+                    <p>The COVID-19 pandemic has demonstrated the interconnected nature of our world – and that no one is safe until everyone is safe. The pandemic has been one of the greatest health crises in recorded history.</p>
+                    
+                    <p>Intellectually Development Disable people are an integral part of our society and in current situation Covid-19 vaccination of these members is equally important. It is important that the vaccination is done in their comfort zone through on location vaccination drive.</p>
+                    
+                    <p><strong>Khinvasara Pariwar Trust in association with Pune Municipal Corporation (PMC)</strong> has carried out a vaccination drive at Umed Parivar Wadki for first and second dose of Covishield vaccine. It was PMC's first on site vaccination drive out of Pune municipal boundary.</p>
+                    
+                    <p>The drive was conducted on <strong>24th July 2021</strong> for the first dose and on <strong>23rd October 2021</strong> for the second dose. More than 34 team members of Umed Parivar alongwith their staff have been vaccinated successfully.</p>
+
+                    <div class="event-numbers">
+                        <div class="event-number">
+                            <i class="fas fa-syringe"></i>
+                            <h4>34+</h4>
+                            <p>People Vaccinated</p>
+                        </div>
+                        <div class="event-number">
+                            <i class="fas fa-calendar-check"></i>
+                            <h4>2</h4>
+                            <p>Vaccination Drives</p>
+                        </div>
+                        <div class="event-number">
+                            <i class="fas fa-hospital"></i>
+                            <h4>PMC</h4>
+                            <p>Partnership</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Media -->
+        <section class="media" id="media">
+            <div class="section-intro">
+                <div class="section-mini-title">Media</div>
+                <h2 class="section-big-title">News & Updates</h2>
+                <p class="section-description">Latest coverage and impact stories</p>
+            </div>
+
+            <div class="media-filters">
+                <div class="media-filter active">All Media</div>
+                <div class="media-filter">Videos</div>
+                <div class="media-filter">Photos</div>
+                <div class="media-filter">Press</div>
+            </div>
+
+            <div class="media-layout">
+                <div class="media-piece">
+                    <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Vaccination" class="media-img">
+                    <div class="media-overlay">
+                        <div class="media-date-tag">Oct 23, 2021</div>
+                        <h4>COVID-19 Vaccination Drive Success</h4>
+                        <p>Second dose vaccination completed</p>
+                    </div>
+                    <div class="play-icon"><i class="fas fa-play"></i></div>
+                </div>
+
+                <div class="media-piece">
+                    <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Education" class="media-img">
+                    <div class="media-overlay">
+                        <div class="media-date-tag">Mar 15, 2021</div>
+                        <h4>Scholarship Distribution Ceremony</h4>
+                        <p>Annual scholarship program</p>
+                    </div>
+                </div>
+
+                <div class="media-piece">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Medical" class="media-img">
+                    <div class="media-overlay">
+                        <div class="media-date-tag">Jan 28, 2020</div>
+                        <h4>Free Medical Health Camp</h4>
+                        <p>Comprehensive health check-ups</p>
+                    </div>
+                </div>
+
+                <div class="media-piece">
+                    <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="School" class="media-img">
+                    <div class="media-overlay">
+                        <div class="media-date-tag">Nov 12, 2019</div>
+                        <h4>School Infrastructure Project</h4>
+                        <p>New library and computer lab</p>
+                    </div>
+                    <div class="play-icon"><i class="fas fa-play"></i></div>
+                </div>
+
+                <div class="media-piece">
+                    <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Food" class="media-img">
+                    <div class="media-overlay">
+                        <div class="media-date-tag">Aug 5, 2019</div>
+                        <h4>Food Grain Distribution</h4>
+                        <p>Relief for families affected by floods</p>
+                    </div>
+                </div>
+
+                <div class="media-piece">
+                    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1631&q=80" alt="Science" class="media-img">
+                    <div class="media-overlay">
+                        <div class="media-date-tag">Feb 18, 2018</div>
+                        <h4>Science Projects Exhibition</h4>
+                        <p>Annual showcase of innovations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery" id="gallery">
+            <div class="section-intro">
+                <div class="section-mini-title">Gallery</div>
+                <h2 class="section-big-title">Our Work in Pictures</h2>
+                <p class="section-description">Visual stories of impact and transformation</p>
+            </div>
+
+            <div class="gallery-filters">
+                <div class="media-filter active">All</div>
+                <div class="media-filter">Health</div>
+                <div class="media-filter">Education</div>
+                <div class="media-filter">Community</div>
+            </div>
+
+            <div class="gallery-layout">
+                <div class="gallery-piece span-2">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Community">
+                    <div class="gallery-info">
+                        <h4>Community Awareness</h4>
+                        <p>Health & Education</p>
+                    </div>
+                </div>
+                <div class="gallery-piece">
+                    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1631&q=80" alt="Children">
+                    <div class="gallery-info">
+                        <h4>Education Initiative</h4>
+                        <p>Scholarship Program</p>
+                    </div>
+                </div>
+                <div class="gallery-piece">
+                    <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Medical">
+                    <div class="gallery-info">
+                        <h4>Medical Camp</h4>
+                        <p>Free Check-ups</p>
+                    </div>
+                </div>
+                <div class="gallery-piece">
+                    <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Food">
+                    <div class="gallery-info">
+                        <h4>Food Distribution</h4>
+                        <p>Relief Work</p>
+                    </div>
+                </div>
+                <div class="gallery-piece">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1474&q=80" alt="Volunteers">
+                    <div class="gallery-info">
+                        <h4>Volunteer Work</h4>
+                        <p>Community Service</p>
+                    </div>
+                </div>
+                <div class="gallery-piece">
+                    <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="School">
+                    <div class="gallery-info">
+                        <h4>School Visit</h4>
+                        <p>Infrastructure</p>
+                    </div>
+                </div>
+                <div class="gallery-piece span-2">
+                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Group">
+                    <div class="gallery-info">
+                        <h4>Annual Gathering</h4>
+                        <p>Team & Beneficiaries</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Board -->
+        <section class="board">
+            <div class="section-intro">
+                <div class="section-mini-title">Governance</div>
+                <h2 class="section-big-title">Board of Trustees</h2>
+                <p class="section-description">Dedicated leadership ensuring transparent operations</p>
+            </div>
+
+            <div class="board-wrap">
+                <p>The board of the Khinvasara Trust constitutes seven members committed to serving humanity and ensuring transparent operations of the trust.</p>
+                <div class="board-list">
+                    <div class="board-item">
+                        <i class="fas fa-user-tie"></i>
+                        <span>1 Chairman</span>
+                    </div>
+                    <div class="board-item">
+                        <i class="fas fa-user-edit"></i>
+                        <span>1 Secretary</span>
+                    </div>
+                    <div class="board-item">
+                        <i class="fas fa-calculator"></i>
+                        <span>Treasurers</span>
+                    </div>
+                    <div class="board-item">
+                        <i class="fas fa-users"></i>
+                        <span>3 Other Members</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaders -->
+        <section class="leaders">
+            <div class="section-intro">
+                <div class="section-mini-title">Leadership</div>
+                <h2 class="section-big-title">Trust Leaders</h2>
+                <p class="section-description">Visionaries dedicated to making a difference</p>
+            </div>
+
+            <div class="leaders-layout">
+                <div class="leader-box">
+                    <div class="leader-circle">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Mr. Shantilal Khinvasara</h3>
+                    <p class="title">Founder & Trustee</p>
+                </div>
+                <div class="leader-box">
+                    <div class="leader-circle">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Anil Khinvasara</h3>
+                    <p class="title">Trustee</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta" id="donate">
+            <h2>Transform Lives Today</h2>
+            <p>Your contribution can create lasting impact in communities. Join us in our mission to serve humanity and make a real difference.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="button button-outline">
+                    <i class="fas fa-heart"></i>
+                    Donate Now
+                </a>
+                <a href="#contact" class="button button-outline">
+                    <i class="fas fa-handshake"></i>
+                    Become a Member
+                </a>
+            </div>
+            <div class="tax-info">
+                <i class="fas fa-certificate"></i>
+                Income Tax Exemption u/sec. 80G | Order No: Pn/CIT-I/80G/255/2011-12/3542
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact" id="contact">
+            <div class="contact-layout">
+                <div class="contact-sidebar">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-detail-item">
+                        <h4>Address</h4>
+                        <p>'Aastha', Plot No. 8, Madhukunj Hsg Society,<br>Panchavati, Pashan Road, Pune - 08</p>
+                    </div>
+                    <div class="contact-detail-item">
+                        <h4>Phone</h4>
+                        <p>+91 20-2589 8536<br>+91 94226 46691</p>
+                    </div>
+                    <div class="contact-detail-item">
+                        <h4>Email</h4>
+                        <p>info@khinvasaratrust.org<br>khinvasaratrust@gmail.com</p>
+                    </div>
+                    <div class="contact-detail-item">
+                        <h4>Website</h4>
+                        <p>www.khinvasaratrust.org</p>
+                    </div>
+                    <div class="contact-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-area">
+                    <h3>Send a Message</h3>
+                    <form class="form-layout">
+                        <div class="form-field">
+                            <label>Full Name</label>
+                            <input type="text" class="form-input" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-field">
+                            <label>Email</label>
+                            <input type="email" class="form-input" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label>Phone</label>
+                            <input type="tel" class="form-input" placeholder="+91 98765 43210">
+                        </div>
+                        <div class="form-field">
+                            <label>Subject</label>
+                            <select class="form-input" required>
+                                <option value="">Select subject</option>
+                                <option>Donation</option>
+                                <option>Membership</option>
+                                <option>Volunteer</option>
+                                <option>General</option>
+                            </select>
+                        </div>
+                        <div class="form-field full">
+                            <label>Message</label>
+                            <textarea class="form-input" placeholder="Your message here..." required></textarea>
+                        </div>
+                        <div class="form-field full">
+                            <button type="submit" class="button button-black">
+                                <i class="fas fa-paper-plane"></i>
